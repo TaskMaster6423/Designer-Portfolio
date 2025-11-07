@@ -1,0 +1,410 @@
+/* --- Color Palette Variables --- */
+:root {
+    --color-primary: #E6E6FA; /* Soft Lavender */
+    --color-secondary: #FF6B6B; /* Vibrant Coral */
+    --color-text: #333333; /* Dark Grey Text */
+    --color-light: #FFFFFF;
+    --color-accent: #8A2BE2; /* Blue Violet Accent */
+
+    --font-heading: 'Dancing Script', cursive;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+/* --- Global Styles & Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    line-height: 1.6;
+    background-color: var(--color-light);
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--color-accent);
+    margin-bottom: 0.5em;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-accent);
+    transition: color 0.3s ease;
+}
+
+/* Prevent scrolling when modal is open */
+.modal-open {
+    overflow: hidden;
+}
+
+/* --- Header & Navigation --- */
+header {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-light));
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0 5%;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.logo {
+    position: sticky;
+    top: 0;
+    font-family: var(--font-heading);
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--color-secondary);
+}
+
+nav ul {
+    position: sticky;
+    top: 0;
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    color: var(--color-text);
+    font-weight: 400;
+    font-size: 1.1em;
+    position: relative;
+}
+
+nav ul li a:hover {
+    color: var(--color-accent);
+}
+
+nav ul li a::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: var(--color-secondary);
+    transition: width 0.3s ease-in-out;
+    position: absolute;
+    bottom: -5px;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* --- Hero Section --- */
+.hero {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 4.5em;
+    margin-bottom: 20px;
+    color: var(--color-secondary);
+    animation: fadeInDown 1s ease-out;
+}
+
+.hero p {
+    font-size: 1.5em;
+    font-weight: 300;
+    margin-bottom: 40px;
+    animation: fadeIn 1.5s ease-out;
+}
+
+.cta-button {
+    background-color: var(--color-secondary);
+    color: var(--color-light);
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(255, 107, 107, 0.4);
+}
+
+.cta-button:hover {
+    background-color: var(--color-accent);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(138, 43, 226, 0.5);
+}
+
+/* --- Main Sections --- */
+main {
+    padding: 80px 5%;
+}
+
+section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 3em;
+    margin-bottom: 60px;
+    color: var(--color-accent);
+    position: relative;
+    display: inline-block;
+}
+
+section h2::after {
+    content: '';
+    display: block;
+    width: 50%;
+    height: 4px;
+    background-color: var(--color-primary);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* --- Skills Section --- */
+.skills-section {
+    background-color: var(--color-primary);
+    border-radius: 20px;
+    padding: 80px 5%;
+}
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.skill-card {
+    background-color: var(--color-light);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: left;
+    border: 1px solid var(--color-secondary);
+}
+
+.skill-card h3 {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.4em;
+    color: var(--color-secondary);
+}
+
+.skill-card:hover {
+    transform: translateY(-10px) rotate(1deg); /* Creative Designer Animation */
+    box-shadow: 0 15px 30px rgba(255, 107, 107, 0.3);
+}
+
+/* --- Portfolio Section (Video & Photo Editing) --- */
+.portfolio-section {
+    background-color: var(--color-light);
+}
+
+.portfolio-category h3 {
+    font-size: 2.2em;
+    color: var(--color-accent);
+    margin-top: 40px;
+    margin-bottom: 30px;
+}
+
+.portfolio-grid {
+    /* Use CSS Grid for side-by-side display */
+    display: grid;
+    /* Allow up to 3 columns, with a minimum size of 350px (large) */
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+    justify-content: center;
+    gap: 40px; 
+    max-width: 1400px; 
+    margin: 0 auto 50px auto;
+}
+
+.portfolio-item {
+    background-color: var(--color-primary);
+    border-radius: 15px; 
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); 
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-5px) scale(1.02); 
+    box-shadow: 0 15px 30px rgba(255, 107, 107, 0.4);
+    opacity: 1;
+}
+
+.media-placeholder {
+    /* Harmonized height for all placeholders (photo and video) */
+    height: 280px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-light);
+    font-weight: 700;
+    font-size: 1.5em; 
+    width: 100%; 
+    background-size: cover;
+    background-position: center;
+    cursor: pointer; /* Indicate clickability */
+}
+
+.video-item .media-placeholder {
+    background-color: var(--color-secondary); /* Coral for Video */
+}
+
+.photo-item .media-placeholder {
+    background-color: var(--color-accent); /* Violet for Photo */
+}
+
+.portfolio-item p {
+    padding: 20px; 
+    font-weight: 500;
+    color: var(--color-text);
+    background-color: var(--color-light);
+    border-top: 2px solid var(--color-primary); 
+    font-size: 1.1em;
+}
+
+/* --- Footer & Contact --- */
+footer {
+    background-color: var(--color-text);
+    color: var(--color-light);
+    text-align: center;
+    padding: 50px 0;
+}
+
+footer h2 {
+    color: var(--color-secondary);
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+footer p {
+    margin-bottom: 20px;
+}
+
+.contact-button {
+    background-color: var(--color-accent);
+    color: var(--color-light);
+    margin: 20px 0;
+}
+
+.contact-button:hover {
+    background-color: var(--color-secondary);
+}
+
+.copyright {
+    margin-top: 30px;
+    font-size: 0.8em;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* --- Keyframe Animations --- */
+@keyframes fadeInDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* --- Modal (Lightbox) Styles --- */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; 
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; 
+    background-color: rgba(0, 0, 0, 0.9); 
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px); 
+    animation: fadeInModal 0.3s ease-in-out;
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 90%;
+    max-width: 1200px; 
+    max-height: 90vh; 
+    position: relative;
+    transform: scale(0.9);
+    animation: zoomIn 0.3s forwards;
+}
+
+.modal-media {
+    width: 100%;
+    height: auto;
+    max-height: 90vh;
+    display: block;
+    object-fit: contain; 
+}
+
+/* Specific styling for the video iframe */
+.modal-content iframe {
+    aspect-ratio: 16 / 9; 
+    width: 100%;
+    height: 100%;
+    border-radius: 10px; 
+}
+
+.close-button {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: var(--color-light);
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+    z-index: 1001; 
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--color-secondary); 
+    text-decoration: none;
+}
+
+/* Modal Animations */
+@keyframes fadeInModal {
+    from { opacity: 0 } 
+    to { opacity: 1 }
+}
+
+@keyframes zoomIn {
+    to { transform: scale(1); }
+}
