@@ -48,20 +48,24 @@ header {
     height: 100vh;
     display: flex;
     flex-direction: column;
-    padding: 0 5%;
+    /* padding: 0 5%; */
 }
 
 nav {
+    background-color: white;
     position: sticky;
     top: 0;
+    width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 20px 0;
+    padding: 20px 5%;
+    z-index: 1000;
 }
 
 .logo {
-    position: sticky;
+    position: static;
     top: 0;
     font-family: var(--font-heading);
     font-size: 2em;
